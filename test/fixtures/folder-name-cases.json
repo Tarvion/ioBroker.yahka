@@ -1,0 +1,128 @@
+[
+  {
+    "title": "levels",
+    "folder": "EG/Bad",
+    "name": "Heizung",
+    "expected": "EG / Bad / Heizung"
+  },
+  {
+    "title": "hyphen in a folder",
+    "folder": "Zimmer - A",
+    "name": "Licht",
+    "expected": "Zimmer - A / Licht"
+  },
+  {
+    "title": "top level",
+    "folder": "",
+    "name": "Licht",
+    "expected": "Licht"
+  },
+  {
+    "title": "only separators",
+    "folder": " / // ",
+    "name": "Licht",
+    "expected": "Licht"
+  },
+  {
+    "title": "odd path",
+    "folder": " EG // Bad /",
+    "name": "Heizung",
+    "expected": "EG / Bad / Heizung"
+  },
+  {
+    "title": "not a text",
+    "folder": 42,
+    "name": "Licht",
+    "expected": "Licht"
+  },
+  {
+    "title": "umlauts",
+    "folder": "Küche",
+    "name": "Öfen",
+    "expected": "Küche / Öfen"
+  },
+  {
+    "title": "decomposed umlaut",
+    "folder": "Küche",
+    "name": "Licht",
+    "expected": "Küche / Licht"
+  },
+  {
+    "title": "emoji-only folder",
+    "folder": "🏠",
+    "name": "Licht",
+    "expected": "Licht"
+  },
+  {
+    "title": "emoji in folders",
+    "folder": "🏠/Bad 🛁",
+    "name": "Licht",
+    "expected": "Bad / Licht"
+  },
+  {
+    "title": "emoji-only folder in the middle",
+    "folder": "EG/🏠/Bad",
+    "name": "Licht",
+    "expected": "EG / Bad / Licht"
+  },
+  {
+    "title": "emoji in the name",
+    "folder": "EG",
+    "name": "Licht 💡",
+    "expected": "EG / Licht"
+  },
+  {
+    "title": "name without any usable character",
+    "folder": "Bad",
+    "name": "🛁",
+    "expected": "🛁"
+  },
+  {
+    "title": "brackets",
+    "folder": "Haus (alt)",
+    "name": "Bad (OG)",
+    "expected": "Haus (alt) / Bad OG"
+  },
+  {
+    "title": "exactly 63 bytes",
+    "folder": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "name": "Heizung",
+    "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa / Heizung"
+  },
+  {
+    "title": "64 bytes",
+    "folder": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "name": "Heizung",
+    "expected": "Heizung"
+  },
+  {
+    "title": "outer level goes first",
+    "folder": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "name": "Licht",
+    "expected": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb / Licht"
+  },
+  {
+    "title": "umlauts count as two bytes, fits",
+    "folder": "üüüüüüüüüüüüüüüüüüüüüüüüüüü",
+    "name": "Licht",
+    "expected": "üüüüüüüüüüüüüüüüüüüüüüüüüüü / Licht"
+  },
+  {
+    "title": "umlauts count as two bytes, too long",
+    "folder": "üüüüüüüüüüüüüüüüüüüüüüüüüüüü",
+    "name": "Licht",
+    "expected": "Licht"
+  },
+  {
+    "title": "shorter after replacing",
+    "folder": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 🏠🏠🏠",
+    "name": "Heizung",
+    "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa / Heizung"
+  },
+  {
+    "title": "name too long on its own",
+    "folder": "EG",
+    "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+    "expected": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+  }
+]

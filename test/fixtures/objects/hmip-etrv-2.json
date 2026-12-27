@@ -1,0 +1,179 @@
+{
+  "_source": "ids/min/max: ioBroker.hm-rpc src/lib/expertFlags.test.ts; roles: src/lib/roles.ts (SET_POINT_TEMPERATURE, SET_POINT_MODE, BOOST_MODE, ACTUAL_TEMPERATURE; HEATING_CLIMATECONTROL_TRANSCEIVER.LEVEL->level.valve, read-only -> value.valve via readOnlyRole in tools.ts); SET_POINT_MODE states: tools.ts fixParamset; presence of SET_POINT_MODE/BOOST_MODE/LEVEL is INFERRED from role tables, not from a real dump",
+  "objects": {
+    "hm-rpc.0.000A18A9A64DAD": {
+      "_id": "hm-rpc.0.000A18A9A64DAD",
+      "type": "device",
+      "common": {
+        "name": "HmIP-eTRV-2"
+      },
+      "native": {
+        "TYPE": "HmIP-eTRV-2"
+      }
+    },
+    "hm-rpc.0.000A18A9A64DAD.0": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.0",
+      "type": "channel",
+      "common": {
+        "name": "MAINTENANCE"
+      },
+      "native": {
+        "TYPE": "MAINTENANCE"
+      }
+    },
+    "hm-rpc.0.000A18A9A64DAD.0.UNREACH": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.0.UNREACH",
+      "type": "state",
+      "common": {
+        "name": "UNREACH",
+        "role": "indicator.unreach",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A18A9A64DAD.0.LOW_BAT": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.0.LOW_BAT",
+      "type": "state",
+      "common": {
+        "name": "LOW_BAT",
+        "role": "indicator.lowbat",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A18A9A64DAD.1": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.1",
+      "type": "channel",
+      "common": {
+        "name": "HEATING_CLIMATECONTROL_TRANSCEIVER"
+      },
+      "native": {
+        "TYPE": "HEATING_CLIMATECONTROL_TRANSCEIVER"
+      }
+    },
+    "hm-rpc.0.000A18A9A64DAD.1.ACTUAL_TEMPERATURE": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.1.ACTUAL_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "ACTUAL_TEMPERATURE",
+        "role": "value.temperature",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "°C"
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A18A9A64DAD.1.SET_POINT_TEMPERATURE": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.1.SET_POINT_TEMPERATURE",
+      "type": "state",
+      "common": {
+        "name": "SET_POINT_TEMPERATURE",
+        "role": "level.temperature",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "unit": "°C",
+        "min": 4.5,
+        "max": 30.5
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A18A9A64DAD.1.SET_POINT_MODE": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.1.SET_POINT_MODE",
+      "type": "state",
+      "common": {
+        "name": "SET_POINT_MODE",
+        "role": "level.mode.thermostat",
+        "type": "number",
+        "read": true,
+        "write": true,
+        "min": 0,
+        "max": 2,
+        "states": {
+          "0": "AUTO-MODE",
+          "1": "MANU-MODE",
+          "2": "PARTY-MODE"
+        }
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A18A9A64DAD.1.BOOST_MODE": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.1.BOOST_MODE",
+      "type": "state",
+      "common": {
+        "name": "BOOST_MODE",
+        "role": "switch.mode.boost",
+        "type": "boolean",
+        "read": true,
+        "write": true
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A18A9A64DAD.1.LEVEL": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.1.LEVEL",
+      "type": "state",
+      "common": {
+        "name": "LEVEL",
+        "role": "value.valve",
+        "type": "number",
+        "read": true,
+        "write": false,
+        "unit": "%",
+        "min": 0,
+        "max": 100
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A18A9A64DAD.1.FROST_PROTECTION": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.1.FROST_PROTECTION",
+      "type": "state",
+      "common": {
+        "name": "FROST_PROTECTION",
+        "role": "indicator",
+        "type": "boolean",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "hm-rpc.0.000A18A9A64DAD.1.QUICK_VETO_TIME": {
+      "_id": "hm-rpc.0.000A18A9A64DAD.1.QUICK_VETO_TIME",
+      "type": "state",
+      "common": {
+        "name": "QUICK_VETO_TIME",
+        "role": "value",
+        "type": "number",
+        "read": true,
+        "write": false
+      },
+      "native": {}
+    },
+    "enum.rooms.living": {
+      "_id": "enum.rooms.living",
+      "type": "enum",
+      "common": {
+        "name": "living",
+        "members": [
+          "hm-rpc.0.000A18A9A64DAD"
+        ]
+      },
+      "native": {}
+    },
+    "enum.functions.heating": {
+      "_id": "enum.functions.heating",
+      "type": "enum",
+      "common": {
+        "name": "heating",
+        "members": [
+          "hm-rpc.0.000A18A9A64DAD"
+        ]
+      },
+      "native": {}
+    }
+  }
+}
